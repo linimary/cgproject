@@ -1,7 +1,8 @@
 package com.example.cgproject.processor;
 
-import com.example.cgproject.model.Star;
-import com.example.cgproject.model.Triangle;
+import com.example.cgproject.model.shape.Star;
+import com.example.cgproject.model.shape.Triangle;
+import com.example.cgproject.model.shape.enums.ShapeType;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;

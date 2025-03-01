@@ -1,4 +1,4 @@
-package com.example.cgproject.processor;
+package com.example.cgproject.model.shape.enums;
 
 public enum ShapeType {
   LINE,

@@ -1,15 +1,15 @@
 package com.example.cgproject;
 
-import static com.example.cgproject.processor.ShapeType.CIRCLE;
-import static com.example.cgproject.processor.ShapeType.ELLIPSE;
-import static com.example.cgproject.processor.ShapeType.LINE;
-import static com.example.cgproject.processor.ShapeType.RECTANGLE;
-import static com.example.cgproject.processor.ShapeType.SQUARE;
-import static com.example.cgproject.processor.ShapeType.STAR;
-import static com.example.cgproject.processor.ShapeType.TRIANGLE;
+import static com.example.cgproject.model.shape.enums.ShapeType.CIRCLE;
+import static com.example.cgproject.model.shape.enums.ShapeType.ELLIPSE;
+import static com.example.cgproject.model.shape.enums.ShapeType.LINE;
+import static com.example.cgproject.model.shape.enums.ShapeType.RECTANGLE;
+import static com.example.cgproject.model.shape.enums.ShapeType.SQUARE;
+import static com.example.cgproject.model.shape.enums.ShapeType.STAR;
+import static com.example.cgproject.model.shape.enums.ShapeType.TRIANGLE;
 
 import com.example.cgproject.processor.ShapeProcessor;
-import com.example.cgproject.processor.ShapeType;
+import com.example.cgproject.model.shape.enums.ShapeType;
 import com.example.cgproject.ui.gradient.GradientPicker;
 import com.example.cgproject.ui.gradient.LinearGradientPicker;
 import com.example.cgproject.ui.gradient.RadialGradientPicker;

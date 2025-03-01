@@ -1,4 +1,4 @@
-package com.example.cgproject.model;
+package com.example.cgproject.model.shape;
 
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
