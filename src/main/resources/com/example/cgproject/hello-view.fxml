@@ -10,9 +10,9 @@
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
-<?import javafx.scene.shape.Rectangle?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cgproject.CGController">
    <children>
@@ -37,18 +37,19 @@
       </MenuBar>
 
      <VBox fx:id="toolbar" layoutX="6.0" layoutY="140.0" spacing="10" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="140.0">
-         <MenuButton mnemonicParsing="false" popupSide="RIGHT" text="Shapes">
-           <items>
-             <MenuItem mnemonicParsing="false" text="Line" />
-             <MenuItem mnemonicParsing="false" text="Rectangle" />
-               <MenuItem mnemonicParsing="false" text="Square" />
-               <MenuItem mnemonicParsing="false" text="Triangle" />
-               <MenuItem mnemonicParsing="false" text="Star" />
-               <MenuItem mnemonicParsing="false" text="Circle" />
-               <MenuItem mnemonicParsing="false" text="Ellipse" />
-           </items>
-         </MenuButton>
-         <MenuButton layoutX="10.0" layoutY="10.0" mnemonicParsing="false" popupSide="RIGHT" text="Drawing Tools">
+       <MenuButton popupSide="RIGHT" text="Shapes">
+         <items>
+           <MenuItem onAction="#setLine" text="Line" />
+           <MenuItem onAction="#setRectangle" text="Rectangle" />
+           <MenuItem onAction="#setSquare" text="Square" />
+           <MenuItem onAction="#setTriangle" text="Triangle" />
+           <MenuItem onAction="#setCircle" text="Circle" />
+           <MenuItem onAction="#setEllipse" text="Ellipse" />
+           <MenuItem onAction="#setStar" text="Star" />
+         </items>
+       </MenuButton>
+
+       <MenuButton layoutX="10.0" layoutY="10.0" mnemonicParsing="false" popupSide="RIGHT" text="Drawing Tools">
             <items>
                <MenuItem mnemonicParsing="false" text="Brush" />
                <MenuItem mnemonicParsing="false" text="Fill Bucket" />
@@ -65,6 +66,7 @@
        <ToggleButton fx:id="circleTool" text="Group" />
 
      </VBox>
+
      <HBox layoutX="551.0" layoutY="38.0" prefHeight="25.0" prefWidth="230.0" spacing="10.0">
        <ColorPicker>
          <value>
@@ -83,7 +85,9 @@
        <Button fx:id="applyGradientBtn" onAction="#applyGradient" text="Apply Gradient" visible="false" />
      </VBox>
 
-     <Rectangle fx:id="rectangle" fill="gray" height="200" layoutX="300.0" layoutY="200.0" width="200" />
+     <Pane fx:id="canvas" layoutX="149.0" layoutY="27.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" prefHeight="572.0" prefWidth="391.0" style="-fx-border-color: black;" />
+
+<!--     <Rectangle fx:id="rectangle" fill="gray" height="200" layoutX="300.0" layoutY="200.0" width="200" />-->
    </children>
 
 </AnchorPane>
