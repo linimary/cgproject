@@ -14,6 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 
+<?import javafx.scene.shape.Rectangle?>
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cgproject.CGController">
    <children>
       <MenuBar layoutY="2.0" prefHeight="25.0" prefWidth="800.0">
@@ -87,7 +88,7 @@
 
      <Pane fx:id="canvas" layoutX="149.0" layoutY="27.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" prefHeight="572.0" prefWidth="391.0" style="-fx-border-color: black;" />
 
-<!--     <Rectangle fx:id="rectangle" fill="gray" height="200" layoutX="300.0" layoutY="200.0" width="200" />-->
+<!--     <Rectangle fx:id="currentRectangle" fill="gray" height="200" layoutX="300.0" layoutY="200.0" width="200" />-->
    </children>
 
 </AnchorPane>

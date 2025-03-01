@@ -33,11 +33,9 @@ public class RadialGradientPicker extends GradientPicker {
 
   @Override
   public Paint getGradient() {
-    return new RadialGradient(
-        0, 0, 0.5, 0.5, radiusSlider.getValue() / 100, true, CycleMethod.NO_CYCLE,
-        new Stop(0, startColorPicker.getValue()),
-        new Stop(1, endColorPicker.getValue())
-    );
+    return new RadialGradient(0, 0, 0.5, 0.5, radiusSlider.getValue() / 100, true,
+        CycleMethod.NO_CYCLE, new Stop(0, startColorPicker.getValue()),
+        new Stop(1, endColorPicker.getValue()));
   }
 }
 

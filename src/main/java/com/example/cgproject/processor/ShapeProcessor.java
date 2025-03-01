@@ -27,6 +27,8 @@ public class ShapeProcessor {
     currentShape.setFill(Color.TRANSPARENT);
     currentShape.setStroke(Color.BLACK);
     canvas.getChildren().add(currentShape);
+
+    canvas.setOnMouseClicked(event -> handleShapeSelection(event, canvas));
   }
 
   private Shape createShape(ShapeType shapeType, double startX, double startY) {
@@ -109,5 +111,20 @@ public class ShapeProcessor {
     double radiusY = Math.abs(event.getY() - startY);
     ((Ellipse) currentShape).setRadiusX(radiusX);
     ((Ellipse) currentShape).setRadiusY(radiusY);
+  }
+
+  private void handleShapeSelection(MouseEvent event, Pane canvas) {
+    canvas.getChildren().stream()
+        .filter(node -> node instanceof Shape)
+        .map(node -> (Shape) node)
+        .filter(shape -> shape.contains(event.getX(), event.getY()))
+        .findFirst()
+        .ifPresent(shape -> {
+          currentShape = shape;
+        });
+  }
+
+  public Shape getCurrentShape() {
+    return currentShape;
   }
 }

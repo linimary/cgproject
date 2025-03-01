@@ -19,7 +19,7 @@ public abstract class GradientPicker extends VBox {
   public abstract Paint getGradient();
 
   public void updateGradient(Shape shape) {
-    Paint gradient = getGradient();
+    var gradient = getGradient();
 
     if (shape != null) {
       shape.setFill(gradient);
