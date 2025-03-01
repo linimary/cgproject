@@ -1,16 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.cgproject.CGController">
-  <padding>
-    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-  </padding>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cgproject.CGController">
+   <children>
+      <MenuBar layoutY="2.0" prefHeight="25.0" prefWidth="800.0">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Edit">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Delete" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
 
-  <Label fx:id="welcomeText"/>
-  <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+     <VBox fx:id="toolbar" layoutX="6.0" layoutY="140.0" spacing="10" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="140.0">
+         <MenuButton mnemonicParsing="false" popupSide="RIGHT" text="Shapes">
+           <items>
+             <MenuItem mnemonicParsing="false" text="Line" />
+             <MenuItem mnemonicParsing="false" text="Rectangle" />
+               <MenuItem mnemonicParsing="false" text="Square" />
+               <MenuItem mnemonicParsing="false" text="Triangle" />
+               <MenuItem mnemonicParsing="false" text="Star" />
+               <MenuItem mnemonicParsing="false" text="Circle" />
+               <MenuItem mnemonicParsing="false" text="Ellipse" />
+           </items>
+         </MenuButton>
+         <MenuButton layoutX="10.0" layoutY="10.0" mnemonicParsing="false" popupSide="RIGHT" text="Drawing Tools">
+            <items>
+               <MenuItem mnemonicParsing="false" text="Brush" />
+               <MenuItem mnemonicParsing="false" text="Fill Bucket" />
+            </items>
+         </MenuButton>
+         <MenuButton layoutX="10.0" layoutY="45.0" mnemonicParsing="false" popupSide="RIGHT" text="Selection Tools">
+            <items>
+               <MenuItem mnemonicParsing="false" text="Select" />
+               <MenuItem mnemonicParsing="false" text="Move" />
+               <MenuItem mnemonicParsing="false" text="Resize" />
+               <MenuItem mnemonicParsing="false" text="Rotate" />
+            </items>
+         </MenuButton>
+       <ToggleButton fx:id="circleTool" text="Group" />
+
+     </VBox>
+      <ColorPicker layoutX="544.0" layoutY="27.0">
+         <value>
+            <Color />
+         </value>
+      </ColorPicker>
+   </children>
+
+
+</AnchorPane>
