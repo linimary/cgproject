@@ -8,11 +8,10 @@ import static com.example.cgproject.model.shape.enums.ShapeType.SQUARE;
 import static com.example.cgproject.model.shape.enums.ShapeType.STAR;
 import static com.example.cgproject.model.shape.enums.ShapeType.TRIANGLE;
 
-import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.model.shape.enums.ShapeType;
+import com.example.cgproject.processor.GradientProcessor;
+import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.ui.gradient.GradientPicker;
-import com.example.cgproject.ui.gradient.LinearGradientPicker;
-import com.example.cgproject.ui.gradient.RadialGradientPicker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -32,21 +31,24 @@ public class CGController {
   @FXML
   private Button applyGradientBtn;
 
-  private GradientPicker selectedGradientPicker;
-
   @FXML
   private Pane canvas;
 
   private ShapeType currentShapeType;
+  private GradientPicker selectedGradientPicker;
 
   private ShapeProcessor shapeProcessor;
 
+  private GradientProcessor gradientProcessor;
+
   @FXML
   public void initialize() {
-    linearGradient.setOnAction(this::handleLinearGradient);
-    radialGradient.setOnAction(this::handleRadialGradient);
-
     shapeProcessor = new ShapeProcessor();
+    gradientProcessor = new GradientProcessor(gradientPickerContainer, applyGradientBtn);
+
+    linearGradient.setOnAction(gradientProcessor::handleLinearGradient);
+    radialGradient.setOnAction(gradientProcessor::handleRadialGradient);
+    applyGradientBtn.setOnAction(gradientProcessor::applyGradient);
   }
 
   @FXML
@@ -99,32 +101,6 @@ public class CGController {
   @FXML
   private void onMouseDragged(MouseEvent event) {
     shapeProcessor.updateShape(event);
-  }
-
-  private void handleLinearGradient(ActionEvent event) {
-    gradientPickerContainer.getChildren().clear();
-
-    LinearGradientPicker picker = new LinearGradientPicker();
-    gradientPickerContainer.getChildren().add(picker);
-    gradientPickerContainer.getChildren().add(applyGradientBtn);
-
-    gradientPickerContainer.setVisible(true);
-    applyGradientBtn.setVisible(true);
-
-    selectedGradientPicker = picker;
-  }
-
-  private void handleRadialGradient(ActionEvent event) {
-    gradientPickerContainer.getChildren().clear();
-
-    RadialGradientPicker picker = new RadialGradientPicker();
-    gradientPickerContainer.getChildren().add(picker);
-    gradientPickerContainer.getChildren().add(applyGradientBtn);
-
-    gradientPickerContainer.setVisible(true);
-    applyGradientBtn.setVisible(true);
-
-    selectedGradientPicker = picker;
   }
 
   @FXML
