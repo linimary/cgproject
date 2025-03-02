@@ -1,6 +1,7 @@
 package com.example.cgproject;
 
 import com.example.cgproject.model.shape.enums.ShapeType;
+import com.example.cgproject.processor.ImageProcessor;
 import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.ui.gradient.GradientPicker;
 import com.example.cgproject.ui.gradient.LinearGradientPicker;
@@ -44,6 +45,7 @@ public class CGController {
   private GradientPicker selectedGradientPicker;
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
+  private ImageProcessor imageProcessor;
   private boolean isDrawingMode;
   private boolean isResizingMode;
   private boolean isSelectionMode;
@@ -54,6 +56,7 @@ public class CGController {
   @FXML
   public void initialize() {
     shapeProcessor = new ShapeProcessor();
+    imageProcessor = new ImageProcessor();
 
     initializeGradientHandlers();
     initializeColorPickerHandler();
@@ -188,6 +191,16 @@ public class CGController {
   private void applyColorToShapeType(ActionEvent event) {
     var color = colorPicker.getValue();
     shapeProcessor.applyColorToShapeType(currentShapeType, color, canvas);
+  }
+
+  @FXML
+  private void handleImportImage(ActionEvent event) {
+    imageProcessor.chooseAndImportImage(canvas);
+  }
+
+  @FXML
+  private void handleExportImage(ActionEvent event) {
+    imageProcessor.exportPaneToImage(canvas);
   }
 
   private void initializeColorPickerHandler() {

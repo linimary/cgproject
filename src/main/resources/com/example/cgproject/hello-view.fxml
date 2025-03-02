@@ -20,6 +20,8 @@
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
+              <MenuItem mnemonicParsing="false" text="Import" onAction="#handleImportImage" />
+              <MenuItem mnemonicParsing="false" text="Export" onAction="#handleExportImage"/>
               <MenuItem mnemonicParsing="false" text="Close" />
             </items>
           </Menu>
