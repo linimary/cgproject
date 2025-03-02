@@ -59,4 +59,4 @@ For any inquiries, please contact Mary L. at stu2201262025@uni-plovdiv.bg.
 
 ## Screenshots
 
-![CGProject](https://ibb.co/wrLr1K86)
+![CGProject](https://i.ibb.co/LhPhfCBp/cgapp.png)
