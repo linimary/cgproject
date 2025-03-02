@@ -127,7 +127,6 @@ public class ShapeProcessor {
           shape.setStroke(isSelected ? Color.RED : Color.BLACK);
           if (isSelected) {
             currentShape = shape;
-            System.out.println("current selected shape: " + currentShape);
           }
         });
   }
