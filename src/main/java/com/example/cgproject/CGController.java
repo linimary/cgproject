@@ -14,6 +14,8 @@ import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
@@ -24,6 +26,12 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public class CGController {
+
+  @FXML
+  private Pane canvas1, canvas2;
+
+  @FXML
+  private TabPane tabPane;
 
   @FXML
   private MenuButton shapesMenuButton;
@@ -47,28 +55,22 @@ public class CGController {
   private Button applyGradientBtn;
 
   @FXML
-  private Pane canvas;
-
-  @FXML
   private ToggleButton groupTool;
 
   @FXML
   private ComboBox<ShapeType> shapeTypeComboBox;
 
+  private Pane currentCanvas;
   private GradientPicker selectedGradientPicker;
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
   private ImageProcessor imageProcessor;
-  private boolean isDrawingMode;
-  private boolean isResizingMode;
-  private boolean isSelectionMode;
-  private boolean isMovingMode;
-  private boolean isRotatingMode;
-  private boolean isGroupingMode;
+  private boolean isDrawingMode, isResizingMode, isSelectionMode, isMovingMode, isRotatingMode, isGroupingMode;
 
   @FXML
   public void initialize() {
     initializeMenuGraphics();
+    initializeTabPaneListener();
 
     shapeProcessor = new ShapeProcessor();
     imageProcessor = new ImageProcessor();
@@ -95,9 +97,9 @@ public class CGController {
     if (isGroupingMode) {
       shapeProcessor.handleGroupShapeSelection(event);
     } else if (isDrawingMode) {
-      shapeProcessor.startDrawing(canvas, event.getX(), event.getY(), currentShapeType);
+      shapeProcessor.startDrawing(currentCanvas, event.getX(), event.getY(), currentShapeType);
     } else if (isSelectionMode) {
-      shapeProcessor.handleShapeSelection(event, canvas);
+      shapeProcessor.handleShapeSelection(event, currentCanvas);
     } else if (isMovingMode) {
       shapeProcessor.startMoving(event);
     } else if (isRotatingMode) {
@@ -159,9 +161,9 @@ public class CGController {
   @FXML
   private void deleteShape(ActionEvent event) {
     if (isGroupingMode) {
-      shapeProcessor.deleteGroupShapes(canvas);
+      shapeProcessor.deleteGroupShapes(currentCanvas);
     } else {
-      shapeProcessor.deleteCurrentShape(canvas);
+      shapeProcessor.deleteCurrentShape(currentCanvas);
     }
   }
 
@@ -205,17 +207,32 @@ public class CGController {
   @FXML
   private void applyColorToShapeType(ActionEvent event) {
     var color = colorPicker.getValue();
-    shapeProcessor.applyColorToShapeType(currentShapeType, color, canvas);
+    shapeProcessor.applyColorToShapeType(currentShapeType, color, currentCanvas);
   }
 
   @FXML
   private void handleImportImage(ActionEvent event) {
-    imageProcessor.chooseAndImportImage(canvas);
+    imageProcessor.chooseAndImportImage(currentCanvas);
   }
 
   @FXML
   private void handleExportImage(ActionEvent event) {
-    imageProcessor.exportPaneToImage(canvas);
+    imageProcessor.exportPaneToImage(currentCanvas);
+  }
+
+  private void initializeTabPaneListener() {
+    tabPane.getSelectionModel().selectedItemProperty()
+        .addListener((observable, oldTab, newTab) -> updateCurrentCanvas());
+    updateCurrentCanvas();
+  }
+
+  private void updateCurrentCanvas() {
+    Tab selectedTab = tabPane.getSelectionModel().getSelectedItem();
+    if (selectedTab.getText().equals("Canvas 1")) {
+      currentCanvas = canvas1;
+    } else {
+      currentCanvas = canvas2;
+    }
   }
 
   private void initializeColorPickerHandler() {
@@ -258,15 +275,15 @@ public class CGController {
 
   private void updateCursorStyle() {
     if (isDrawingMode) {
-      canvas.setCursor(Cursor.CROSSHAIR);
+      currentCanvas.setCursor(Cursor.CROSSHAIR);
     } else if (isMovingMode) {
-      canvas.setCursor(Cursor.MOVE);
+      currentCanvas.setCursor(Cursor.MOVE);
     } else if (isResizingMode) {
-      canvas.setCursor(Cursor.SE_RESIZE);
+      currentCanvas.setCursor(Cursor.SE_RESIZE);
     } else if (isRotatingMode) {
-      canvas.setCursor(Cursor.OPEN_HAND);
+      currentCanvas.setCursor(Cursor.OPEN_HAND);
     } else {
-      canvas.setCursor(Cursor.DEFAULT);
+      currentCanvas.setCursor(Cursor.DEFAULT);
     }
   }
 
