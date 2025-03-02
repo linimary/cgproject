@@ -56,3 +56,7 @@ CGProject is a JavaFX-based application designed for creating and manipulating v
 
 ## Contact
 For any inquiries, please contact Mary L. at stu2201262025@uni-plovdiv.bg.
+
+## Screenshots
+
+![CGProject](https://ibb.co/wrLr1K86)
