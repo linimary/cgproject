@@ -105,6 +105,9 @@ public class CGController {
   public void onMouseReleased() {
     isDrawingMode = false;
     isResizingMode = false;
+    isSelectionMode = true;
+    isMovingMode = false;
+    isRotatingMode = false;
   }
 
   @FXML
@@ -112,6 +115,8 @@ public class CGController {
     isDrawingMode = false;
     isResizingMode = false;
     isSelectionMode = true;
+    isMovingMode = false;
+    isRotatingMode = false;
     updateCursorStyle();
   }
 
@@ -121,6 +126,7 @@ public class CGController {
     isResizingMode = false;
     isSelectionMode = false;
     isMovingMode = true;
+    isRotatingMode = false;
     updateCursorStyle();
   }
 
@@ -128,6 +134,9 @@ public class CGController {
   private void enableResizingMode(ActionEvent event) {
     isResizingMode = true;
     isDrawingMode = false;
+    isSelectionMode = false;
+    isMovingMode = false;
+    isRotatingMode = false;
     updateCursorStyle();
   }
 
