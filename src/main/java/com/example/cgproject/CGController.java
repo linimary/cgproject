@@ -12,14 +12,27 @@ import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Shape;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeRegular;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 public class CGController {
+
+  @FXML
+  private MenuButton shapesMenuButton;
+
+  @FXML
+  private MenuItem lineMenuItem, rectangleMenuItem, squareMenuItem, triangleMenuItem, circleMenuItem, ellipseMenuItem, starMenuItem;
+
+  @FXML
+  private Button selectButton, moveButton, resizeButton, rotateButton, deleteButton;
 
   @FXML
   private MenuItem linearGradient, radialGradient;
@@ -55,6 +68,8 @@ public class CGController {
 
   @FXML
   public void initialize() {
+    initializeMenuGraphics();
+
     shapeProcessor = new ShapeProcessor();
     imageProcessor = new ImageProcessor();
 
@@ -105,9 +120,6 @@ public class CGController {
   public void onMouseReleased() {
     isDrawingMode = false;
     isResizingMode = false;
-    isSelectionMode = true;
-    isMovingMode = false;
-    isRotatingMode = false;
   }
 
   @FXML
@@ -115,8 +127,6 @@ public class CGController {
     isDrawingMode = false;
     isResizingMode = false;
     isSelectionMode = true;
-    isMovingMode = false;
-    isRotatingMode = false;
     updateCursorStyle();
   }
 
@@ -126,7 +136,6 @@ public class CGController {
     isResizingMode = false;
     isSelectionMode = false;
     isMovingMode = true;
-    isRotatingMode = false;
     updateCursorStyle();
   }
 
@@ -134,9 +143,6 @@ public class CGController {
   private void enableResizingMode(ActionEvent event) {
     isResizingMode = true;
     isDrawingMode = false;
-    isSelectionMode = false;
-    isMovingMode = false;
-    isRotatingMode = false;
     updateCursorStyle();
   }
 
@@ -262,5 +268,23 @@ public class CGController {
     } else {
       canvas.setCursor(Cursor.DEFAULT);
     }
+  }
+
+  private void initializeMenuGraphics() {
+    shapesMenuButton.setGraphic(new FontIcon(FontAwesomeSolid.SHAPES));
+    lineMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.MINUS_SQUARE));
+    rectangleMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.SQUARE));
+    squareMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.SQUARE));
+    triangleMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.CARET_SQUARE_UP));
+    circleMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.CIRCLE));
+    ellipseMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.DOT_CIRCLE));
+    starMenuItem.setGraphic(new FontIcon(FontAwesomeRegular.STAR));
+
+    selectButton.setGraphic(new FontIcon(FontAwesomeSolid.MOUSE_POINTER));
+    moveButton.setGraphic(new FontIcon(FontAwesomeSolid.ARROWS_ALT));
+    resizeButton.setGraphic(new FontIcon(FontAwesomeSolid.EXPAND_ARROWS_ALT));
+    rotateButton.setGraphic(new FontIcon(FontAwesomeSolid.SYNC_ALT));
+    deleteButton.setGraphic(new FontIcon(FontAwesomeSolid.TRASH));
+    groupTool.setGraphic(new FontIcon(FontAwesomeSolid.OBJECT_GROUP));
   }
 }
