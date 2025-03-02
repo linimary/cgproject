@@ -40,13 +40,13 @@
      <VBox fx:id="toolbar" layoutX="6.0" layoutY="140.0" spacing="10" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="140.0">
        <MenuButton popupSide="RIGHT" text="Shapes">
          <items>
-           <MenuItem onAction="#setLine" text="Line" />
-           <MenuItem onAction="#setRectangle" text="Rectangle" />
-           <MenuItem onAction="#setSquare" text="Square" />
-           <MenuItem onAction="#setTriangle" text="Triangle" />
-           <MenuItem onAction="#setCircle" text="Circle" />
-           <MenuItem onAction="#setEllipse" text="Ellipse" />
-           <MenuItem onAction="#setStar" text="Star" />
+           <MenuItem text="Line" onAction="#setShapeType"/>
+           <MenuItem text="Rectangle" onAction="#setShapeType"/>
+           <MenuItem text="Square" onAction="#setShapeType"/>
+           <MenuItem text="Triangle" onAction="#setShapeType"/>
+           <MenuItem text="Circle" onAction="#setShapeType"/>
+           <MenuItem text="Ellipse" onAction="#setShapeType"/>
+           <MenuItem text="Star" onAction="#setShapeType"/>
          </items>
        </MenuButton>
 
@@ -65,11 +65,10 @@
             </items>
          </MenuButton>
        <ToggleButton fx:id="circleTool" text="Group" />
-
      </VBox>
 
      <HBox layoutX="551.0" layoutY="38.0" prefHeight="25.0" prefWidth="230.0" spacing="10.0">
-       <ColorPicker>
+       <ColorPicker fx:id="colorPicker" onAction="#changeShapeColor">
          <value>
            <Color />
          </value>
@@ -86,7 +85,7 @@
        <Button fx:id="applyGradientBtn" onAction="#applyGradient" text="Apply Gradient" visible="false" />
      </VBox>
 
-     <Pane fx:id="canvas" layoutX="149.0" layoutY="27.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" prefHeight="572.0" prefWidth="391.0" style="-fx-border-color: black;" />
+     <Pane fx:id="canvas" layoutX="149.0" layoutY="27.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" onMouseReleased="#onMouseReleased" prefHeight="572.0" prefWidth="391.0" style="-fx-border-color: black;" />
 
 <!--     <Rectangle fx:id="currentRectangle" fill="gray" height="200" layoutX="300.0" layoutY="200.0" width="200" />-->
    </children>

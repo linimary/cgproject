@@ -1,13 +1,5 @@
 package com.example.cgproject;
 
-import static com.example.cgproject.model.shape.enums.ShapeType.CIRCLE;
-import static com.example.cgproject.model.shape.enums.ShapeType.ELLIPSE;
-import static com.example.cgproject.model.shape.enums.ShapeType.LINE;
-import static com.example.cgproject.model.shape.enums.ShapeType.RECTANGLE;
-import static com.example.cgproject.model.shape.enums.ShapeType.SQUARE;
-import static com.example.cgproject.model.shape.enums.ShapeType.STAR;
-import static com.example.cgproject.model.shape.enums.ShapeType.TRIANGLE;
-
 import com.example.cgproject.model.shape.enums.ShapeType;
 import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.ui.gradient.GradientPicker;
@@ -16,6 +8,7 @@ import com.example.cgproject.ui.gradient.RadialGradientPicker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ColorPicker;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
@@ -30,6 +23,9 @@ public class CGController {
   private VBox gradientPickerContainer;
 
   @FXML
+  private ColorPicker colorPicker;
+
+  @FXML
   private Button applyGradientBtn;
 
   @FXML
@@ -38,58 +34,29 @@ public class CGController {
   private GradientPicker selectedGradientPicker;
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
+  private boolean isDrawingMode;
 
   @FXML
   public void initialize() {
     shapeProcessor = new ShapeProcessor();
 
     initializeGradientHandlers();
+    initializeColorPickerHandler();
   }
 
   @FXML
-  private void setLine() {
-    currentShapeType = LINE;
-    shapeProcessor.startDrawing(canvas, 0, 0, LINE);
-  }
-
-  @FXML
-  private void setRectangle(ActionEvent event) {
-    currentShapeType = RECTANGLE;
-    shapeProcessor.startDrawing(canvas, 0, 0, RECTANGLE);
-  }
-
-  @FXML
-  private void setSquare() {
-    currentShapeType = SQUARE;
-    shapeProcessor.startDrawing(canvas, 0, 0, SQUARE);
-  }
-
-  @FXML
-  private void setTriangle() {
-    currentShapeType = TRIANGLE;
-    shapeProcessor.startDrawing(canvas, 0, 0, TRIANGLE);
-  }
-
-  @FXML
-  private void setCircle(ActionEvent event) {
-    currentShapeType = CIRCLE;
-    shapeProcessor.startDrawing(canvas, 0, 0, CIRCLE);
-  }
-
-  @FXML
-  private void setEllipse(ActionEvent event) {
-    currentShapeType = ELLIPSE;
-    shapeProcessor.startDrawing(canvas, 0, 0, ELLIPSE);
-  }
-
-  @FXML
-  private void setStar(ActionEvent event) {
-    currentShapeType = STAR;
-    shapeProcessor.startDrawing(canvas, 0, 0, STAR);
+  private void setShapeType(ActionEvent event) {
+    String text = ((MenuItem) event.getSource()).getText();
+    currentShapeType = ShapeType.valueOf(text.toUpperCase());
+    isDrawingMode = true;
   }
 
   @FXML
   private void onMousePressed(MouseEvent event) {
+    if (!isDrawingMode) {
+      return;
+    }
+
     shapeProcessor.startDrawing(canvas, event.getX(), event.getY(), currentShapeType);
   }
 
@@ -99,12 +66,30 @@ public class CGController {
   }
 
   @FXML
+  public void onMouseReleased() {
+    isDrawingMode = false;
+  }
+
+  @FXML
+  private void changeShapeColor(ActionEvent event) {
+    var shape = shapeProcessor.getCurrentShape();
+    if (shape != null) {
+      var color = colorPicker.getValue();
+      shape.setFill(color);
+    }
+  }
+
+  @FXML
   private void applyGradient(ActionEvent event) {
     var shape = shapeProcessor.getCurrentShape();
 
     if (selectedGradientPicker != null) {
       selectedGradientPicker.updateGradient(shape);
     }
+  }
+
+  private void initializeColorPickerHandler() {
+    colorPicker.setOnShowing(event -> gradientPickerContainer.setVisible(false));
   }
 
   private void initializeGradientHandlers() {

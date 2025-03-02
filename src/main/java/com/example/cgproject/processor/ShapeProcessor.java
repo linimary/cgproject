@@ -3,6 +3,8 @@ package com.example.cgproject.processor;
 import com.example.cgproject.model.shape.Star;
 import com.example.cgproject.model.shape.Triangle;
 import com.example.cgproject.model.shape.enums.ShapeType;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
@@ -17,6 +19,7 @@ public class ShapeProcessor {
   private Shape currentShape;
   private double startX, startY;
   private boolean isSquare;
+  private List<Shape> shapes = new ArrayList<>();
 
   public void startDrawing(Pane canvas, double x, double y, ShapeType shapeType) {
     startX = x;
@@ -27,6 +30,7 @@ public class ShapeProcessor {
     currentShape.setFill(Color.TRANSPARENT);
     currentShape.setStroke(Color.BLACK);
     canvas.getChildren().add(currentShape);
+    shapes.add(currentShape);
 
     canvas.setOnMouseClicked(event -> handleShapeSelection(event, canvas));
   }
@@ -44,13 +48,13 @@ public class ShapeProcessor {
         break;
       case SQUARE:
         shape = new Rectangle(startX, startY, 0, 0);
+        isSquare = true;
         break;
       case TRIANGLE:
         shape = new Triangle(startX, startY);
         break;
       case CIRCLE:
         shape = new Circle(startX, startY, 0);
-        isSquare = true;
         break;
       case ELLIPSE:
         shape = new Ellipse(startX, startY, 0, 0);
@@ -94,10 +98,10 @@ public class ShapeProcessor {
       double size = Math.max(Math.abs(width), Math.abs(height));
       ((Rectangle) currentShape).setWidth(size);
       ((Rectangle) currentShape).setHeight(size);
+    } else {
+      ((Rectangle) currentShape).setWidth(width);
+      ((Rectangle) currentShape).setHeight(height);
     }
-
-    ((Rectangle) currentShape).setWidth(width);
-    ((Rectangle) currentShape).setHeight(height);
   }
 
   private void updateCircle(MouseEvent event) {
@@ -115,16 +119,24 @@ public class ShapeProcessor {
 
   private void handleShapeSelection(MouseEvent event, Pane canvas) {
     canvas.getChildren().stream()
-        .filter(node -> node instanceof Shape)
-        .map(node -> (Shape) node)
-        .filter(shape -> shape.contains(event.getX(), event.getY()))
-        .findFirst()
-        .ifPresent(shape -> {
-          currentShape = shape;
+        .filter(Shape.class::isInstance)
+        .map(Shape.class::cast)
+        .forEach(shape -> {
+          boolean isSelected = shape.contains(event.getX(), event.getY());
+          shape.setStrokeWidth(isSelected ? 3 : 1);
+          shape.setStroke(isSelected ? Color.RED : Color.BLACK);
+          if (isSelected) {
+            currentShape = shape;
+            System.out.println("current selected shape: " + currentShape);
+          }
         });
   }
 
   public Shape getCurrentShape() {
     return currentShape;
+  }
+
+  public List<Shape> getCurrentShapes() {
+    return shapes;
   }
 }
