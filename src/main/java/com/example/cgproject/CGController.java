@@ -11,9 +11,11 @@ import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Shape;
 
 public class CGController {
 
@@ -32,6 +34,9 @@ public class CGController {
   @FXML
   private Pane canvas;
 
+  @FXML
+  private ToggleButton groupTool;
+
   private GradientPicker selectedGradientPicker;
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
@@ -40,6 +45,7 @@ public class CGController {
   private boolean isSelectionMode;
   private boolean isMovingMode;
   private boolean isRotatingMode;
+  private boolean isGroupingMode;
 
   @FXML
   public void initialize() {
@@ -47,6 +53,15 @@ public class CGController {
 
     initializeGradientHandlers();
     initializeColorPickerHandler();
+
+    groupTool.setOnAction(event -> {
+      isGroupingMode = groupTool.isSelected();
+      if (isGroupingMode) {
+        shapeProcessor.startGrouping();
+      } else {
+        shapeProcessor.finalizeGroup();
+      }
+    });
   }
 
   @FXML
@@ -59,7 +74,9 @@ public class CGController {
 
   @FXML
   private void onMousePressed(MouseEvent event) {
-    if (isDrawingMode) {
+    if (isGroupingMode) {
+      shapeProcessor.handleGroupShapeSelection(event);
+    } else if (isDrawingMode) {
       shapeProcessor.startDrawing(canvas, event.getX(), event.getY(), currentShapeType);
     } else if (isSelectionMode) {
       shapeProcessor.handleShapeSelection(event, canvas);
@@ -123,24 +140,40 @@ public class CGController {
 
   @FXML
   private void deleteShape(ActionEvent event) {
-    shapeProcessor.deleteCurrentShape(canvas);
+    if (isGroupingMode) {
+      shapeProcessor.deleteGroupShapes(canvas);
+    } else {
+      shapeProcessor.deleteCurrentShape(canvas);
+    }
   }
 
   @FXML
   private void changeShapeColor(ActionEvent event) {
-    var shape = shapeProcessor.getCurrentShape();
-    if (shape != null) {
+    if (isGroupingMode) {
       var color = colorPicker.getValue();
-      shape.setFill(color);
+      shapeProcessor.changeGroupColor(color);
+    } else {
+      var shape = shapeProcessor.getCurrentShape();
+      if (shape != null) {
+        var color = colorPicker.getValue();
+        shape.setFill(color);
+      }
     }
   }
 
   @FXML
   private void applyGradient(ActionEvent event) {
-    var shape = shapeProcessor.getCurrentShape();
-
-    if (selectedGradientPicker != null) {
-      selectedGradientPicker.updateGradient(shape);
+    if (isGroupingMode) {
+      for (Shape shape : shapeProcessor.getSelectedShapes()) {
+        if (selectedGradientPicker != null) {
+          selectedGradientPicker.updateGradient(shape);
+        }
+      }
+    } else {
+      var shape = shapeProcessor.getCurrentShape();
+      if (selectedGradientPicker != null) {
+        selectedGradientPicker.updateGradient(shape);
+      }
     }
   }
 

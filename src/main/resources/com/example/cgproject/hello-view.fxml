@@ -65,7 +65,7 @@
               <MenuItem mnemonicParsing="false" text="Delete" onAction="#deleteShape" />
             </items>
          </MenuButton>
-       <ToggleButton fx:id="circleTool" text="Group" />
+       <ToggleButton fx:id="groupTool" text="Group" />
      </VBox>
 
      <HBox layoutX="551.0" layoutY="38.0" prefHeight="25.0" prefWidth="230.0" spacing="10.0">

@@ -1,5 +1,6 @@
 package com.example.cgproject.processor;
 
+import com.example.cgproject.model.shape.Group;
 import com.example.cgproject.model.shape.Star;
 import com.example.cgproject.model.shape.Triangle;
 import com.example.cgproject.model.shape.enums.ShapeType;
@@ -21,7 +22,9 @@ public class ShapeProcessor {
   private double initialX, initialY;
   private double initialRotate;
   private boolean isSquare;
-  private List<Shape> shapes = new ArrayList<>();
+  private final List<Shape> shapes = new ArrayList<>();
+  private final List<Shape> selectedShapes = new ArrayList<>();
+  private Group currentGroup;
 
   public void startDrawing(Pane canvas, double x, double y, ShapeType shapeType) {
     startX = x;
@@ -186,7 +189,49 @@ public class ShapeProcessor {
     return currentShape;
   }
 
-  public List<Shape> getCurrentShapes() {
-    return shapes;
+  public void startGrouping() {
+    selectedShapes.clear();
+    currentGroup = new Group();
+  }
+
+  public void addToGroup(Shape shape) {
+    if (currentGroup != null) {
+      currentGroup.addShape(shape);
+      selectedShapes.add(shape);
+    }
+  }
+
+  public void finalizeGroup() {
+    if (currentGroup != null) {
+      currentGroup = null;
+    }
+  }
+
+  public void handleGroupShapeSelection(MouseEvent event) {
+    for (Shape shape : shapes) {
+      if (shape.contains(event.getX(), event.getY())) {
+        addToGroup(shape);
+        break;
+      }
+    }
+  }
+
+  public void changeGroupColor(Color color) {
+    for (Shape shape : selectedShapes) {
+      shape.setFill(color);
+    }
+  }
+
+  public void deleteGroupShapes(Pane canvas) {
+    for (Shape shape : selectedShapes) {
+      canvas.getChildren().remove(shape);
+      shapes.remove(shape);
+    }
+
+    selectedShapes.clear();
+  }
+
+  public List<Shape> getSelectedShapes() {
+    return selectedShapes;
   }
 }
