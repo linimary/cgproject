@@ -6,10 +6,15 @@ import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.ui.gradient.GradientPicker;
 import com.example.cgproject.ui.gradient.LinearGradientPicker;
 import com.example.cgproject.ui.gradient.RadialGradientPicker;
+import java.util.Optional;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.MenuButton;
@@ -303,5 +308,27 @@ public class CGController {
     rotateButton.setGraphic(new FontIcon(FontAwesomeSolid.SYNC_ALT));
     deleteButton.setGraphic(new FontIcon(FontAwesomeSolid.TRASH));
     groupTool.setGraphic(new FontIcon(FontAwesomeSolid.OBJECT_GROUP));
+  }
+
+  @FXML
+  private void handleAbout(ActionEvent event) {
+    var alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("About");
+    alert.setHeaderText("About This Application");
+    alert.setContentText("This is a university project developed by Mary L.");
+    alert.showAndWait();
+  }
+
+  @FXML
+  private void handleCloseApp(ActionEvent event) {
+    var alert = new Alert(AlertType.CONFIRMATION);
+    alert.setTitle("Confirmation Dialog");
+    alert.setHeaderText("Close Application");
+    alert.setContentText("Are you sure you want to exit?");
+
+    Optional<ButtonType> result = alert.showAndWait();
+    if (result.isPresent() && result.get() == ButtonType.OK) {
+      Platform.exit();
+    }
   }
 }

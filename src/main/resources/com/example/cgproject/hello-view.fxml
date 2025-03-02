@@ -22,13 +22,10 @@
     <Menu mnemonicParsing="false" text="File">
       <MenuItem mnemonicParsing="false" onAction="#handleImportImage" text="Import" />
       <MenuItem mnemonicParsing="false" onAction="#handleExportImage" text="Export" />
-      <MenuItem mnemonicParsing="false" text="Close" />
-    </Menu>
-    <Menu mnemonicParsing="false" text="Edit">
-      <MenuItem mnemonicParsing="false" text="Delete" />
+      <MenuItem mnemonicParsing="false" onAction="#handleCloseApp" text="Close" />
     </Menu>
     <Menu mnemonicParsing="false" text="Help">
-      <MenuItem mnemonicParsing="false" text="About" />
+      <MenuItem mnemonicParsing="false" onAction="#handleAbout" text="About" />
     </Menu>
   </MenuBar>
 
