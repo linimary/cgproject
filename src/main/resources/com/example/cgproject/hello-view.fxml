@@ -56,12 +56,13 @@
                <MenuItem mnemonicParsing="false" text="Fill Bucket" />
             </items>
          </MenuButton>
-         <MenuButton layoutX="10.0" layoutY="45.0" mnemonicParsing="false" popupSide="RIGHT" text="Selection Tools">
+         <MenuButton layoutX="10.0" layoutY="45.0" mnemonicParsing="false" popupSide="RIGHT" text="Editing Tools">
             <items>
-               <MenuItem mnemonicParsing="false" text="Select" />
-               <MenuItem mnemonicParsing="false" text="Move" />
-               <MenuItem mnemonicParsing="false" text="Resize" />
-               <MenuItem mnemonicParsing="false" text="Rotate" />
+               <MenuItem mnemonicParsing="false" text="Select" onAction="#enableSelectionMode" />
+               <MenuItem mnemonicParsing="false" text="Move" onAction="#enableMovingMode" />
+               <MenuItem mnemonicParsing="false" text="Resize" onAction="#enableResizingMode" />
+               <MenuItem mnemonicParsing="false" text="Rotate" onAction="#enableRotatingMode" />
+              <MenuItem mnemonicParsing="false" text="Delete" onAction="#deleteShape" />
             </items>
          </MenuButton>
        <ToggleButton fx:id="circleTool" text="Group" />

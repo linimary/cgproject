@@ -35,6 +35,10 @@ public class CGController {
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
   private boolean isDrawingMode;
+  private boolean isResizingMode;
+  private boolean isSelectionMode;
+  private boolean isMovingMode;
+  private boolean isRotatingMode;
 
   @FXML
   public void initialize() {
@@ -49,25 +53,72 @@ public class CGController {
     String text = ((MenuItem) event.getSource()).getText();
     currentShapeType = ShapeType.valueOf(text.toUpperCase());
     isDrawingMode = true;
+    isResizingMode = false;
   }
 
   @FXML
   private void onMousePressed(MouseEvent event) {
-    if (!isDrawingMode) {
-      return;
+    if (isDrawingMode) {
+      shapeProcessor.startDrawing(canvas, event.getX(), event.getY(), currentShapeType);
+    } else if (isSelectionMode) {
+      shapeProcessor.handleShapeSelection(event, canvas);
+    } else if (isMovingMode) {
+      shapeProcessor.startMoving(event);
+    } else if (isRotatingMode) {
+      shapeProcessor.startRotating(event);
     }
-
-    shapeProcessor.startDrawing(canvas, event.getX(), event.getY(), currentShapeType);
   }
 
   @FXML
   private void onMouseDragged(MouseEvent event) {
-    shapeProcessor.updateShape(event);
+    if (isDrawingMode || isResizingMode) {
+      shapeProcessor.updateShape(event);
+    } else if (isMovingMode) {
+      shapeProcessor.updateMoving(event);
+    } else if (isRotatingMode) {
+      shapeProcessor.updateRotating(event);
+    }
   }
 
   @FXML
   public void onMouseReleased() {
     isDrawingMode = false;
+    isResizingMode = false;
+  }
+
+  @FXML
+  private void enableSelectionMode(ActionEvent event) {
+    isDrawingMode = false;
+    isResizingMode = false;
+    isSelectionMode = true;
+  }
+
+  @FXML
+  private void enableMovingMode(ActionEvent event) {
+    isDrawingMode = false;
+    isResizingMode = false;
+    isSelectionMode = false;
+    isMovingMode = true;
+  }
+
+  @FXML
+  private void enableResizingMode(ActionEvent event) {
+    isResizingMode = true;
+    isDrawingMode = false;
+  }
+
+  @FXML
+  private void enableRotatingMode(ActionEvent event) {
+    isDrawingMode = false;
+    isResizingMode = false;
+    isSelectionMode = false;
+    isMovingMode = false;
+    isRotatingMode = true;
+  }
+
+  @FXML
+  private void deleteShape(ActionEvent event) {
+    shapeProcessor.deleteCurrentShape(canvas);
   }
 
   @FXML

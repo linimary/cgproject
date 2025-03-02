@@ -18,6 +18,8 @@ public class ShapeProcessor {
 
   private Shape currentShape;
   private double startX, startY;
+  private double initialX, initialY;
+  private double initialRotate;
   private boolean isSquare;
   private List<Shape> shapes = new ArrayList<>();
 
@@ -117,18 +119,67 @@ public class ShapeProcessor {
     ((Ellipse) currentShape).setRadiusY(radiusY);
   }
 
-  private void handleShapeSelection(MouseEvent event, Pane canvas) {
+  public void handleShapeSelection(MouseEvent event, Pane canvas) {
     canvas.getChildren().stream()
         .filter(Shape.class::isInstance)
         .map(Shape.class::cast)
         .forEach(shape -> {
-          boolean isSelected = shape.contains(event.getX(), event.getY());
+          double localX = event.getX() - shape.getLayoutX();
+          double localY = event.getY() - shape.getLayoutY();
+          boolean isSelected = shape.contains(localX, localY);
           shape.setStrokeWidth(isSelected ? 3 : 1);
           shape.setStroke(isSelected ? Color.RED : Color.BLACK);
           if (isSelected) {
             currentShape = shape;
+            startX = event.getX();
+            startY = event.getY();
+            initialX = currentShape.getLayoutX();
+            initialY = currentShape.getLayoutY();
           }
         });
+  }
+
+  public void startMoving(MouseEvent event) {
+    if (currentShape != null) {
+      startX = event.getX();
+      startY = event.getY();
+      initialX = currentShape.getLayoutX();
+      initialY = currentShape.getLayoutY();
+    }
+  }
+
+  public void updateMoving(MouseEvent event) {
+    if (currentShape != null) {
+      double deltaX = event.getX() - startX;
+      double deltaY = event.getY() - startY;
+      currentShape.setLayoutX(initialX + deltaX);
+      currentShape.setLayoutY(initialY + deltaY);
+    }
+  }
+
+  public void startRotating(MouseEvent event) {
+    if (currentShape != null) {
+      startX = event.getX();
+      startY = event.getY();
+      initialRotate = currentShape.getRotate();
+    }
+  }
+
+  public void updateRotating(MouseEvent event) {
+    if (currentShape != null) {
+      double deltaX = event.getX() - startX;
+      double deltaY = event.getY() - startY;
+      double angle = Math.toDegrees(Math.atan2(deltaY, deltaX));
+      currentShape.setRotate(initialRotate + angle);
+    }
+  }
+
+  public void deleteCurrentShape(Pane canvas) {
+    if (currentShape != null) {
+      canvas.getChildren().remove(currentShape);
+      shapes.remove(currentShape);
+      currentShape = null;
+    }
   }
 
   public Shape getCurrentShape() {
