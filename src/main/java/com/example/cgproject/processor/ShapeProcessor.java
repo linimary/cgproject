@@ -234,4 +234,25 @@ public class ShapeProcessor {
   public List<Shape> getSelectedShapes() {
     return selectedShapes;
   }
+
+  public void applyColorToShapeType(ShapeType shapeType, Color color, Pane canvas) {
+    for (var node : canvas.getChildren()) {
+      if (node instanceof Shape shape) {
+        if (shapeTypeMatches(shape, shapeType)) {
+          shape.setFill(color);
+        }
+      }
+    }
+  }
+
+  private boolean shapeTypeMatches(Shape shape, ShapeType shapeType) {
+    return switch (shapeType) {
+      case LINE -> shape instanceof Line;
+      case RECTANGLE, SQUARE -> shape instanceof Rectangle;
+      case TRIANGLE -> shape instanceof Triangle;
+      case CIRCLE -> shape instanceof Circle;
+      case ELLIPSE -> shape instanceof Ellipse;
+      case STAR -> shape instanceof Star;
+    };
+  }
 }

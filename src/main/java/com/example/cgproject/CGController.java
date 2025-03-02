@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
@@ -37,6 +38,9 @@ public class CGController {
   @FXML
   private ToggleButton groupTool;
 
+  @FXML
+  private ComboBox<ShapeType> shapeTypeComboBox;
+
   private GradientPicker selectedGradientPicker;
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
@@ -54,14 +58,10 @@ public class CGController {
     initializeGradientHandlers();
     initializeColorPickerHandler();
 
-    groupTool.setOnAction(event -> {
-      isGroupingMode = groupTool.isSelected();
-      if (isGroupingMode) {
-        shapeProcessor.startGrouping();
-      } else {
-        shapeProcessor.finalizeGroup();
-      }
-    });
+    groupTool.setOnAction(event -> handleGroupToolAction());
+
+    shapeTypeComboBox.getItems().setAll(ShapeType.values());
+    shapeTypeComboBox.setOnAction(this::handleShapeTypeSelection);
   }
 
   @FXML
@@ -177,6 +177,19 @@ public class CGController {
     }
   }
 
+  @FXML
+  private void handleShapeTypeSelection(ActionEvent event) {
+    currentShapeType = shapeTypeComboBox.getValue();
+    isDrawingMode = true;
+    isResizingMode = false;
+  }
+
+  @FXML
+  private void applyColorToShapeType(ActionEvent event) {
+    var color = colorPicker.getValue();
+    shapeProcessor.applyColorToShapeType(currentShapeType, color, canvas);
+  }
+
   private void initializeColorPickerHandler() {
     colorPicker.setOnShowing(event -> gradientPickerContainer.setVisible(false));
   }
@@ -204,6 +217,15 @@ public class CGController {
 
   public void handleRadialGradient(ActionEvent event) {
     handleGradient(event, new RadialGradientPicker());
+  }
+
+  private void handleGroupToolAction() {
+    isGroupingMode = groupTool.isSelected();
+    if (isGroupingMode) {
+      shapeProcessor.startGrouping();
+    } else {
+      shapeProcessor.finalizeGroup();
+    }
   }
 
   private void updateCursorStyle() {
