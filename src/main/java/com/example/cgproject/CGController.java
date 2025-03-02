@@ -7,6 +7,7 @@ import com.example.cgproject.ui.gradient.LinearGradientPicker;
 import com.example.cgproject.ui.gradient.RadialGradientPicker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.MenuItem;
@@ -91,6 +92,7 @@ public class CGController {
     isDrawingMode = false;
     isResizingMode = false;
     isSelectionMode = true;
+    updateCursorStyle();
   }
 
   @FXML
@@ -99,12 +101,14 @@ public class CGController {
     isResizingMode = false;
     isSelectionMode = false;
     isMovingMode = true;
+    updateCursorStyle();
   }
 
   @FXML
   private void enableResizingMode(ActionEvent event) {
     isResizingMode = true;
     isDrawingMode = false;
+    updateCursorStyle();
   }
 
   @FXML
@@ -114,6 +118,7 @@ public class CGController {
     isSelectionMode = false;
     isMovingMode = false;
     isRotatingMode = true;
+    updateCursorStyle();
   }
 
   @FXML
@@ -166,5 +171,19 @@ public class CGController {
 
   public void handleRadialGradient(ActionEvent event) {
     handleGradient(event, new RadialGradientPicker());
+  }
+
+  private void updateCursorStyle() {
+    if (isDrawingMode) {
+      canvas.setCursor(Cursor.CROSSHAIR);
+    } else if (isMovingMode) {
+      canvas.setCursor(Cursor.MOVE);
+    } else if (isResizingMode) {
+      canvas.setCursor(Cursor.SE_RESIZE);
+    } else if (isRotatingMode) {
+      canvas.setCursor(Cursor.OPEN_HAND);
+    } else {
+      canvas.setCursor(Cursor.DEFAULT);
+    }
   }
 }
