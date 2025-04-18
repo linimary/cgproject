@@ -95,13 +95,14 @@ public class CGController {
     currentShapeType = ShapeType.valueOf(text.toUpperCase());
     isDrawingMode = true;
     isResizingMode = false;
+    isRotatingMode = false;
+    isMovingMode = false;
+    updateCursorStyle();
   }
 
   @FXML
   private void onMousePressed(MouseEvent event) {
-    if (isGroupingMode) {
-      shapeProcessor.handleGroupShapeSelection(event);
-    } else if (isDrawingMode) {
+    if (isDrawingMode) {
       shapeProcessor.startDrawing(currentCanvas, event.getX(), event.getY(), currentShapeType);
     } else if (isSelectionMode) {
       shapeProcessor.handleShapeSelection(event, currentCanvas);
@@ -134,6 +135,7 @@ public class CGController {
     isDrawingMode = false;
     isResizingMode = false;
     isSelectionMode = true;
+    isRotatingMode = false;
     updateCursorStyle();
   }
 
@@ -150,6 +152,7 @@ public class CGController {
   private void enableResizingMode(ActionEvent event) {
     isResizingMode = true;
     isDrawingMode = false;
+    isMovingMode = false;
     updateCursorStyle();
   }
 
@@ -272,9 +275,13 @@ public class CGController {
   private void handleGroupToolAction() {
     isGroupingMode = groupTool.isSelected();
     if (isGroupingMode) {
+      currentCanvas.setOnMousePressed(
+          mouseEvent -> shapeProcessor.handleRectangleSelection(mouseEvent, currentCanvas));
       shapeProcessor.startGrouping();
     } else {
+      currentCanvas.setOnMousePressed(null);
       shapeProcessor.finalizeGroup();
+      isGroupingMode = false;
     }
   }
 
