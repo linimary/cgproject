@@ -29,6 +29,8 @@ public class ImageProcessor {
     pane.getChildren().add(imageView);
 
     setContextMenu(imageView, pane);
+    enableImageMove(imageView);
+    enableImageResize(imageView);
   }
 
   public void chooseAndImportImage(Pane pane) {
@@ -66,15 +68,50 @@ public class ImageProcessor {
 
   private void setContextMenu(ImageView imageView, Pane pane) {
     var contextMenu = new ContextMenu();
-    var deleteItem = new MenuItem("Delete");
 
-    deleteItem.setOnAction(event -> {
-      pane.getChildren().remove(imageView);
+    var moveItem = new MenuItem("Move");
+    moveItem.setOnAction(event -> {
+      imageView.setLayoutX(imageView.getLayoutX() + 10);
+      imageView.setLayoutY(imageView.getLayoutY() + 10);
     });
 
-    contextMenu.getItems().add(deleteItem);
+    var resizeItem = new MenuItem("Resize");
+    resizeItem.setOnAction(event -> {
+      imageView.setFitWidth(imageView.getFitWidth() * 1.1);
+      imageView.setFitHeight(imageView.getFitHeight() * 1.1);
+    });
+
+    var deleteItem = new MenuItem("Delete");
+    deleteItem.setOnAction(event -> pane.getChildren().remove(imageView));
+
+    contextMenu.getItems().addAll(deleteItem, resizeItem, moveItem);
+
     imageView.setOnContextMenuRequested(
         event -> contextMenu.show(imageView, event.getScreenX(), event.getScreenY()));
+  }
+
+  private void enableImageMove(ImageView imageView) {
+    final double[] dragDelta = new double[2];
+
+    imageView.setOnMousePressed(event -> {
+      dragDelta[0] = imageView.getLayoutX() - event.getSceneX();
+      dragDelta[1] = imageView.getLayoutY() - event.getSceneY();
+    });
+
+    imageView.setOnMouseDragged(event -> {
+      imageView.setLayoutX(event.getSceneX() + dragDelta[0]);
+      imageView.setLayoutY(event.getSceneY() + dragDelta[1]);
+    });
+  }
+
+  private void enableImageResize(ImageView imageView) {
+    imageView.setOnScroll(event -> {
+      if (!event.isControlDown()) {
+        double scaleFactor = (event.getDeltaY() > 0) ? 1.1 : 0.9;
+        imageView.setFitWidth(imageView.getFitWidth() * scaleFactor);
+        imageView.setFitHeight(imageView.getFitHeight() * scaleFactor);
+      }
+    });
   }
 
   private void showErrorDialog(String message) {
