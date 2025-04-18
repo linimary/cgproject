@@ -23,16 +23,7 @@ public class Shape0 extends Group {
     triangle.setStroke(Color.BLACK);
     triangle.setStrokeWidth(1);
 
-    line1.setStroke(Color.BLACK);
-    line1.setStrokeWidth(1);
-
-    line2.setStroke(Color.BLACK);
-    line2.setStrokeWidth(1);
-
-    line3.setStroke(Color.BLACK);
-    line3.setStrokeWidth(1);
-
-    this.getChildren().addAll(line1, line2, line3, triangle);
+    this.getChildren().addAll(triangle, line1, line2, line3);
 
     update(startX + 200, startY + 200);
   }

@@ -118,7 +118,7 @@ public class CGController {
 
   @FXML
   private void drawCustomShape() {
-    var customShape = new Shape9(50, 50);
+    var customShape = new Shape0(50, 50);
     Pane canvas = currentCanvas;
 
     customShapeProcessor.setContextMenu(customShape, canvas);
