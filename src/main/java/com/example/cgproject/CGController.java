@@ -121,7 +121,7 @@ public class CGController {
     var customShape = new Shape0(50, 50);
     Pane canvas = currentCanvas;
 
-    customShapeProcessor.setContextMenu(customShape, canvas);
+    customShapeProcessor.setContextMenu(customShape, canvas, colorPicker);
     canvas.getChildren().add(customShape);
   }
 
