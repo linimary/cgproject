@@ -1,6 +1,17 @@
 package com.example.cgproject;
 
+import com.example.cgproject.model.shape.custom.Shape0;
+import com.example.cgproject.model.shape.custom.Shape1;
+import com.example.cgproject.model.shape.custom.Shape2;
+import com.example.cgproject.model.shape.custom.Shape3;
+import com.example.cgproject.model.shape.custom.Shape4;
+import com.example.cgproject.model.shape.custom.Shape5;
+import com.example.cgproject.model.shape.custom.Shape6;
+import com.example.cgproject.model.shape.custom.Shape7;
+import com.example.cgproject.model.shape.custom.Shape8;
+import com.example.cgproject.model.shape.custom.Shape9;
 import com.example.cgproject.model.shape.enums.ShapeType;
+import com.example.cgproject.processor.CustomShapeProcessor;
 import com.example.cgproject.processor.ImageProcessor;
 import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.ui.gradient.GradientPicker;
@@ -45,6 +56,9 @@ public class CGController {
   private MenuItem lineMenuItem, rectangleMenuItem, squareMenuItem, triangleMenuItem, circleMenuItem, ellipseMenuItem, starMenuItem;
 
   @FXML
+  private Button customShapeButton;
+
+  @FXML
   private Button selectButton, moveButton, resizeButton, rotateButton, deleteButton;
 
   @FXML
@@ -70,6 +84,7 @@ public class CGController {
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
   private ImageProcessor imageProcessor;
+  private CustomShapeProcessor customShapeProcessor;
   private boolean isDrawingMode, isResizingMode, isSelectionMode, isMovingMode, isRotatingMode, isGroupingMode;
 
   @FXML
@@ -79,6 +94,7 @@ public class CGController {
 
     shapeProcessor = new ShapeProcessor();
     imageProcessor = new ImageProcessor();
+    customShapeProcessor = new CustomShapeProcessor();
 
     initializeGradientHandlers();
     initializeColorPickerHandler();
@@ -98,6 +114,15 @@ public class CGController {
     isRotatingMode = false;
     isMovingMode = false;
     updateCursorStyle();
+  }
+
+  @FXML
+  private void drawCustomShape() {
+    var customShape = new Shape9(50, 50);
+    Pane canvas = currentCanvas;
+
+    customShapeProcessor.setContextMenu(customShape, canvas);
+    canvas.getChildren().add(customShape);
   }
 
   @FXML
