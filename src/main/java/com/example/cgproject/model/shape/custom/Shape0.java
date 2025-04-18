@@ -5,7 +5,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 
-public class Shape0 extends Group {
+public class Shape0 extends Group implements CustomShape {
 
   private final double startX;
   private final double startY;
@@ -54,5 +54,9 @@ public class Shape0 extends Group {
     line3.setStartY(centerY);
     line3.setEndX(centerX);
     line3.setEndY(startY);
+  }
+
+  public void changeColor(Color color) {
+    triangle.setFill(color);
   }
 }
