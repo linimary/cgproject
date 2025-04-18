@@ -123,9 +123,7 @@ public class ShapeProcessor {
   }
 
   public void handleShapeSelection(MouseEvent event, Pane canvas) {
-    canvas.getChildren().stream()
-        .filter(Shape.class::isInstance)
-        .map(Shape.class::cast)
+    canvas.getChildren().stream().filter(Shape.class::isInstance).map(Shape.class::cast)
         .forEach(shape -> {
           double localX = event.getX() - shape.getLayoutX();
           double localY = event.getY() - shape.getLayoutY();
@@ -140,6 +138,46 @@ public class ShapeProcessor {
             initialY = currentShape.getLayoutY();
           }
         });
+  }
+
+  public void handleRectangleSelection(MouseEvent event, Pane canvas) {
+    Rectangle selectionRectangle = new Rectangle();
+    selectionRectangle.setFill(Color.TRANSPARENT);
+    selectionRectangle.setStroke(Color.BLUE);
+    selectionRectangle.getStrokeDashArray().addAll(5.0, 5.0);
+    canvas.getChildren().add(selectionRectangle);
+
+    double startX = event.getX();
+    double startY = event.getY();
+
+    canvas.setOnMouseDragged(dragEvent -> {
+      double endX = dragEvent.getX();
+      double endY = dragEvent.getY();
+
+      selectionRectangle.setX(Math.min(startX, endX));
+      selectionRectangle.setY(Math.min(startY, endY));
+      selectionRectangle.setWidth(Math.abs(endX - startX));
+      selectionRectangle.setHeight(Math.abs(endY - startY));
+    });
+
+    canvas.setOnMouseReleased(releaseEvent -> {
+      canvas.getChildren().remove(selectionRectangle);
+
+      canvas.getChildren().stream().filter(Shape.class::isInstance).map(Shape.class::cast)
+          .forEach(shape -> {
+            if (selectionRectangle.getBoundsInParent().intersects(shape.getBoundsInParent())) {
+              shape.setStrokeWidth(3);
+              shape.setStroke(Color.RED);
+              selectedShapes.add(shape);
+            } else {
+              shape.setStrokeWidth(1);
+              shape.setStroke(Color.BLACK);
+            }
+          });
+
+      canvas.setOnMouseDragged(null);
+      canvas.setOnMouseReleased(null);
+    });
   }
 
   public void startMoving(MouseEvent event) {
@@ -194,25 +232,9 @@ public class ShapeProcessor {
     currentGroup = new Group();
   }
 
-  public void addToGroup(Shape shape) {
-    if (currentGroup != null) {
-      currentGroup.addShape(shape);
-      selectedShapes.add(shape);
-    }
-  }
-
   public void finalizeGroup() {
     if (currentGroup != null) {
       currentGroup = null;
-    }
-  }
-
-  public void handleGroupShapeSelection(MouseEvent event) {
-    for (Shape shape : shapes) {
-      if (shape.contains(event.getX(), event.getY())) {
-        addToGroup(shape);
-        break;
-      }
     }
   }
 
