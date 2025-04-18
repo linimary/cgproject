@@ -25,6 +25,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeRegular;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
@@ -40,6 +41,9 @@ public class CGController {
 
   @FXML
   private MenuButton shapesMenuButton;
+
+  @FXML
+  private Button customShapeButton;
 
   @FXML
   private MenuItem lineMenuItem, rectangleMenuItem, squareMenuItem, triangleMenuItem, circleMenuItem, ellipseMenuItem, starMenuItem;
@@ -98,6 +102,14 @@ public class CGController {
     isRotatingMode = false;
     isMovingMode = false;
     updateCursorStyle();
+  }
+
+  @FXML
+  private void drawCustomShape() {
+    var customShape = new Rectangle(50, 50);
+    Pane canvas = currentCanvas;
+
+    canvas.getChildren().add(customShape);
   }
 
   @FXML
