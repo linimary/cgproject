@@ -1,6 +1,8 @@
 package com.example.cgproject;
 
+import com.example.cgproject.model.shape.custom.Shape0;
 import com.example.cgproject.model.shape.enums.ShapeType;
+import com.example.cgproject.processor.CustomShapeProcessor;
 import com.example.cgproject.processor.ImageProcessor;
 import com.example.cgproject.processor.ShapeProcessor;
 import com.example.cgproject.ui.gradient.GradientPicker;
@@ -74,6 +76,7 @@ public class CGController {
   private ShapeType currentShapeType;
   private ShapeProcessor shapeProcessor;
   private ImageProcessor imageProcessor;
+  private CustomShapeProcessor customShapeProcessor;
   private boolean isDrawingMode, isResizingMode, isSelectionMode, isMovingMode, isRotatingMode, isGroupingMode;
 
   @FXML
@@ -83,6 +86,7 @@ public class CGController {
 
     shapeProcessor = new ShapeProcessor();
     imageProcessor = new ImageProcessor();
+    customShapeProcessor = new CustomShapeProcessor();
 
     initializeGradientHandlers();
     initializeColorPickerHandler();
@@ -106,9 +110,10 @@ public class CGController {
 
   @FXML
   private void drawCustomShape() {
-    var customShape = new Rectangle(50, 50);
+    var customShape = new Shape0(50, 50);
     Pane canvas = currentCanvas;
 
+    customShapeProcessor.setContextMenu(customShape, canvas, colorPicker);
     canvas.getChildren().add(customShape);
   }
 
