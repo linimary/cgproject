@@ -153,6 +153,7 @@ public class CGController {
     isResizingMode = false;
     isSelectionMode = true;
     isRotatingMode = false;
+    isMovingMode = false;
     updateCursorStyle();
   }
 
@@ -180,6 +181,16 @@ public class CGController {
     isSelectionMode = false;
     isMovingMode = false;
     isRotatingMode = true;
+    updateCursorStyle();
+  }
+
+  private void enableGroupingMode() {
+    isDrawingMode = false;
+    isResizingMode = false;
+    isSelectionMode = false;
+    isMovingMode = false;
+    isRotatingMode = false;
+    isGroupingMode = true;
     updateCursorStyle();
   }
 
@@ -292,14 +303,40 @@ public class CGController {
   private void handleGroupToolAction() {
     isGroupingMode = groupTool.isSelected();
     if (isGroupingMode) {
+      enableGroupingMode();
       currentCanvas.setOnMousePressed(
           mouseEvent -> shapeProcessor.handleRectangleSelection(mouseEvent, currentCanvas));
       shapeProcessor.startGrouping();
+      disableButtonsGroupMode();
     } else {
       currentCanvas.setOnMousePressed(null);
       shapeProcessor.finalizeGroup();
       isGroupingMode = false;
+      enableButtonsGroupMode();
+      resetCanvas();
     }
+  }
+
+  public void disableButtonsGroupMode() {
+    shapesMenuButton.setDisable(true);
+    selectButton.setDisable(true);
+    moveButton.setDisable(true);
+    resizeButton.setDisable(true);
+    rotateButton.setDisable(true);
+  }
+
+  public void enableButtonsGroupMode() {
+    shapesMenuButton.setDisable(false);
+    selectButton.setDisable(false);
+    moveButton.setDisable(false);
+    resizeButton.setDisable(false);
+    rotateButton.setDisable(false);
+  }
+
+  public void resetCanvas() {
+    currentCanvas.setOnMousePressed(this::onMousePressed);
+    currentCanvas.setOnMouseDragged(this::onMouseDragged);
+    currentCanvas.setOnMouseReleased(event -> onMouseReleased());
   }
 
   private void updateCursorStyle() {
