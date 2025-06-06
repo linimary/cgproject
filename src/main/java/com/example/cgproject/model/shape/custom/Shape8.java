@@ -5,22 +5,51 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 
-public class Shape8 extends Group {
+public class Shape8 extends Group implements CustomShape {
+
+  private final Polygon diamond = new Polygon();
+  private final Line diagonalLine = new Line();
+  private final Line verticalLine = new Line();
+
+  private double width = 130;
+  private double height = 100;
 
   public Shape8(double startX, double startY) {
-    Polygon diamond = new Polygon();
-    diamond.getPoints().addAll(
-        startX, startY - 50,
-        startX + 50, startY,
-        startX, startY + 50,
-        startX - 50, startY
-    );
     diamond.setFill(Color.LIGHTBLUE);
     diamond.setStroke(Color.BLACK);
 
-    Line diagonalLine = new Line(startX - 50, startY, startX + 50, startY);
-    Line verticalLine = new Line(startX, startY, startX, startY + 50);
-
     this.getChildren().addAll(diamond, diagonalLine, verticalLine);
+
+    update(startX, startY, width, height);
+  }
+
+  public void update(double startX, double startY, double width, double height) {
+    this.width = width;
+    this.height = height;
+
+    double halfWidth = width / 2;
+    double halfHeight = height / 2;
+
+    diamond.getPoints().setAll(
+        startX, startY - halfHeight,
+        startX + halfWidth, startY,
+        startX, startY + halfHeight,
+        startX - halfWidth, startY
+    );
+
+    diagonalLine.setStartX(startX - halfWidth);
+    diagonalLine.setStartY(startY);
+    diagonalLine.setEndX(startX + halfWidth);
+    diagonalLine.setEndY(startY);
+
+    verticalLine.setStartX(startX);
+    verticalLine.setStartY(startY);
+    verticalLine.setEndX(startX);
+    verticalLine.setEndY(startY + halfHeight);
+  }
+
+  @Override
+  public void changeColor(Color color) {
+    diamond.setFill(color);
   }
 }

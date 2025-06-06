@@ -5,7 +5,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 
-public class Shape1 extends Group {
+public class Shape1 extends Group implements CustomShape {
 
   private final double startX;
   private final double startY;
@@ -67,6 +67,11 @@ public class Shape1 extends Group {
     lineCenterToRightMid.setStartY(centerY);
     lineCenterToRightMid.setEndX(midRightX);
     lineCenterToRightMid.setEndY(midRightY);
+  }
+
+  @Override
+  public void changeColor(Color color) {
+    rectangle.setFill(color);
   }
 }
 

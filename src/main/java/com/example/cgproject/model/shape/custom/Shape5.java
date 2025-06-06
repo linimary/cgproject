@@ -5,7 +5,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 
-public class Shape5 extends Group {
+public class Shape5 extends Group implements CustomShape {
 
   private final double startX;
   private final double startY;
@@ -66,5 +66,10 @@ public class Shape5 extends Group {
     verticalLine3.setStartY(centerY - verticalLineLength / 2);
     verticalLine3.setEndX(centerX + spacing);
     verticalLine3.setEndY(centerY + verticalLineLength / 2);
+  }
+
+  @Override
+  public void changeColor(Color color) {
+    circle.setFill(color);
   }
 }

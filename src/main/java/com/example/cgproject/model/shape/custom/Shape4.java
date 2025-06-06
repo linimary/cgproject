@@ -5,7 +5,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 
-public class Shape4 extends Group {
+public class Shape4 extends Group implements CustomShape {
 
   private final double startX;
   private final double startY;
@@ -30,7 +30,7 @@ public class Shape4 extends Group {
 
     getChildren().addAll(rectangle, diagonal1, diagonal2);
 
-    update(startX + 100, startY + 80);
+    update(startX + 150, startY + 90);
   }
 
   public void update(double endX, double endY) {
@@ -56,6 +56,11 @@ public class Shape4 extends Group {
     diagonal2.setStartY(y1);
     diagonal2.setEndX(x1);
     diagonal2.setEndY(y2);
+  }
+
+  @Override
+  public void changeColor(Color color) {
+    rectangle.setFill(color);
   }
 }
 

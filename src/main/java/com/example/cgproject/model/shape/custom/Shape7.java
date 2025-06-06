@@ -5,7 +5,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 
-public class Shape7 extends Group {
+public class Shape7 extends Group implements CustomShape {
 
   private final double startX;
   private final double startY;
@@ -46,18 +46,25 @@ public class Shape7 extends Group {
     line1.setEndX(centerX);
     line1.setEndY(centerY + radius);
 
-    line2.setStartX(centerX - radius * Math.cos(Math.PI / 3));
-    line2.setStartY(centerY - radius * Math.sin(Math.PI / 3));
-    line2.setEndX(centerX + radius * Math.cos(Math.PI / 3));
-    line2.setEndY(centerY + radius * Math.sin(Math.PI / 3));
+    double angleOffset = Math.PI / 3 - Math.PI / 12;
 
-    line3.setStartX(centerX - radius * Math.cos(Math.PI / 3));
-    line3.setStartY(centerY + radius * Math.sin(Math.PI / 3));
-    line3.setEndX(centerX + radius * Math.cos(Math.PI / 3));
-    line3.setEndY(centerY - radius * Math.sin(Math.PI / 3));
+    line2.setStartX(centerX - radius * Math.cos(angleOffset));
+    line2.setStartY(centerY - radius * Math.sin(angleOffset));
+    line2.setEndX(centerX + radius * Math.cos(angleOffset));
+    line2.setEndY(centerY + radius * Math.sin(angleOffset));
+
+    line3.setStartX(centerX - radius * Math.cos(angleOffset));
+    line3.setStartY(centerY + radius * Math.sin(angleOffset));
+    line3.setEndX(centerX + radius * Math.cos(angleOffset));
+    line3.setEndY(centerY - radius * Math.sin(angleOffset));
 
     line1.setStroke(Color.BLACK);
     line2.setStroke(Color.BLACK);
     line3.setStroke(Color.BLACK);
+  }
+
+  @Override
+  public void changeColor(Color color) {
+    circle.setFill(color);
   }
 }

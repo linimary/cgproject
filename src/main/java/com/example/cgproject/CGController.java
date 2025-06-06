@@ -3,6 +3,16 @@ package com.example.cgproject;
 import com.example.cgproject.model.shape.custom.Shape0;
 import com.example.cgproject.model.shape.custom.Shape1;
 import com.example.cgproject.model.shape.custom.Shape2;
+import com.example.cgproject.model.shape.custom.Shape206;
+import com.example.cgproject.model.shape.custom.Shape212;
+import com.example.cgproject.model.shape.custom.Shape221;
+import com.example.cgproject.model.shape.custom.Shape237;
+import com.example.cgproject.model.shape.custom.Shape240;
+import com.example.cgproject.model.shape.custom.Shape253;
+import com.example.cgproject.model.shape.custom.Shape264;
+import com.example.cgproject.model.shape.custom.Shape275;
+import com.example.cgproject.model.shape.custom.Shape289;
+import com.example.cgproject.model.shape.custom.Shape298;
 import com.example.cgproject.model.shape.custom.Shape3;
 import com.example.cgproject.model.shape.custom.Shape4;
 import com.example.cgproject.model.shape.custom.Shape5;
@@ -118,7 +128,7 @@ public class CGController {
 
   @FXML
   private void drawCustomShape() {
-    var customShape = new Shape0(50, 50);
+    var customShape = new Shape0(100, 100);
     Pane canvas = currentCanvas;
 
     customShapeProcessor.setContextMenu(customShape, canvas, colorPicker);
