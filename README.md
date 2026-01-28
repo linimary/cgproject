@@ -51,11 +51,7 @@ CGProject is a JavaFX-based application designed for creating and manipulating v
 5. Create a merge request.
 
 ## Acknowledgements
-- Developed by Mary L. as a university project.
 - Icons provided by FontAwesome.
-
-## Contact
-For any inquiries, please contact Mary L. at stu2201262025@uni-plovdiv.bg.
 
 ## Screenshots
 
