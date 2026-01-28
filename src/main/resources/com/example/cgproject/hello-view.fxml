@@ -30,6 +30,7 @@
   </MenuBar>
 
   <VBox layoutX="7.0" layoutY="119.0" prefHeight="323.0" prefWidth="67.0" spacing="10.0">
+    <Button fx:id="customShapeButton" onAction="#drawCustomShape" text="Custom" />
     <MenuButton fx:id="shapesMenuButton" popupSide="RIGHT">
       <items>
         <MenuItem fx:id="lineMenuItem" onAction="#setShapeType" text="Line" />
